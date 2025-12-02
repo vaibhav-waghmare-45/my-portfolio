@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaibhav Waghmare - Portfolio</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            950: '#020617',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background-color: #334155;
+        }
+        
+        /* Smooth scroll offset correction for fixed header */
+        html {
+            scroll-padding-top: 80px;
+        }
+
+        /* Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Staggered delays for grids */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors duration-300 selection:bg-blue-100 dark:selection:bg-blue-900 selection:text-blue-900 dark:selection:text-blue-100 font-sans overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent py-4 md:py-6">
+        <div class="max-w-6xl mx-auto px-6 flex items-center justify-between">
+            <div class="text-xl font-bold tracking-tight text-slate-900 dark:text-white z-50 relative">
+                Vaibhav Waghmare<span class="text-blue-600">.</span>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex gap-8 text-sm font-medium text-slate-600 dark:text-slate-400">
+                    <a href="#home" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-section="home">Home</a>
+                    <a href="#experience" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-section="experience">Experience</a>
+                    <a href="#skills" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-section="skills">Skills</a>
+                    <a href="#education" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-section="education">Education</a>
+                    <a href="#contact" class="nav-link hover:text-blue-600 dark:hover:text-blue-400 transition-colors" data-section="contact">Contact</a>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors relative z-50" aria-label="Toggle Theme">
+                        <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                        <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors relative z-50" aria-label="Open Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+
+                    <a href="#contact" class="hidden md:block px-5 py-2 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium rounded-[5px] hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors">
+                        Get in Touch
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-0 left-0 w-full bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 shadow-xl pt-20 pb-6 px-6 md:hidden flex-col gap-4 z-40">
+            <a href="#home" class="mobile-nav-link text-lg font-medium text-slate-600 dark:text-slate-300 py-2 border-b border-slate-100 dark:border-slate-800">Home</a>
+            <a href="#experience" class="mobile-nav-link text-lg font-medium text-slate-600 dark:text-slate-300 py-2 border-b border-slate-100 dark:border-slate-800">Experience</a>
+            <a href="#skills" class="mobile-nav-link text-lg font-medium text-slate-600 dark:text-slate-300 py-2 border-b border-slate-100 dark:border-slate-800">Skills</a>
+            <a href="#education" class="mobile-nav-link text-lg font-medium text-slate-600 dark:text-slate-300 py-2 border-b border-slate-100 dark:border-slate-800">Education</a>
+            <a href="#contact" class="mobile-nav-link text-lg font-medium text-slate-600 dark:text-slate-300 py-2">Contact</a>
+            <a href="#contact" class="mt-2 w-full text-center px-5 py-3 bg-blue-600 text-white font-medium rounded-[5px]">
+                Get in Touch
+            </a>
+        </div>
+    </nav>
+
+    <!-- Background Parallax Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="parallax-bg absolute top-[10%] left-[5%] w-64 h-64 bg-blue-500/5 rounded-full blur-3xl" data-speed="0.05"></div>
+        <div class="parallax-bg absolute top-[40%] right-[10%] w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl" data-speed="0.08"></div>
+        <div class="parallax-bg absolute bottom-[20%] left-[15%] w-72 h-72 bg-teal-500/5 rounded-full blur-3xl" data-speed="0.03"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-16 md:pt-48 md:pb-32 max-w-6xl mx-auto px-6 relative z-10">
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1 space-y-6 md:space-y-8 parallax-content" data-speed="0.1">
+                <div class="space-y-4 reveal active">
+                    <span class="inline-block px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-bold tracking-wider uppercase rounded-[5px]">
+                        Available for Work
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 dark:text-white leading-[1.1] tracking-tight">
+                        Building Future <br />
+                        <span class="text-blue-600 dark:text-blue-500">Digital Solutions.</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+                        I am a Web Developer, UI/UX Designer, and CEO of Mahalaxmi Tech Solutions. I transform complex problems into elegant, scalable web applications.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 reveal delay-100 active">
+                    <a href="#contact" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-[5px] transition-all shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2 hover:-translate-y-1">
+                        Contact Me <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#experience" class="px-8 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium rounded-[5px] hover:border-slate-300 dark:hover:border-slate-600 transition-all flex items-center justify-center gap-2 hover:-translate-y-1">
+                        View Work
+                    </a>
+                </div>
+
+                <div class="pt-4 md:pt-8 flex items-center gap-6 text-slate-400 dark:text-slate-500 reveal delay-200 active">
+                    <a href="https://www.linkedin.com/in/vaibhav-waghmare-b4551b38a" target="_blank" rel="noreferrer" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors hover:scale-110">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="mailto:waghmarevaibhav425@gmail.com" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors hover:scale-110">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </a>
+                    <div class="h-px flex-1 bg-slate-200 dark:bg-slate-800"></div>
+                </div>
+            </div>
+
+            <!-- Parallax Image Wrapper -->
+            <div class="order-1 md:order-2 flex justify-center md:justify-end relative mt-8 md:mt-0 parallax-img" data-speed="-0.05">
+                <div class="relative w-72 h-80 sm:w-80 sm:h-96 md:w-96 md:h-[500px] animate-float">
+                    <!-- Background accent -->
+                    <div class="absolute top-4 right-4 w-full h-full border-2 border-slate-200 dark:border-slate-700 rounded-[5px]"></div>
+                    <div class="absolute top-8 right-8 w-full h-full bg-slate-50 dark:bg-slate-800 -z-10 rounded-[5px]"></div>
+                    
+                    <!-- Image Container -->
+                    <div class="w-full h-full bg-slate-200 dark:bg-slate-800 rounded-[5px] overflow-hidden shadow-xl relative z-10 group">
+                        <img 
+                            src="vaibhav.png" 
+                            alt="Vaibhav Waghmare" 
+                            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-90 dark:opacity-80"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-60"></div>
+                        <div class="absolute bottom-6 left-6 text-white">
+                            <p class="font-bold text-lg">Vaibhav Waghmare</p>
+                            <p class="text-slate-300 text-sm">Mumbai, India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 md:py-24 bg-slate-50 dark:bg-slate-900/50 relative z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="flex flex-col items-center mb-12 md:mb-16 text-center reveal">
+                <span class="text-blue-600 dark:text-blue-400 font-bold tracking-wider text-sm uppercase mb-2">Career Path</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">Professional Experience</h2>
+                <div class="w-16 h-1 bg-blue-600 mt-4 rounded-full"></div>
+            </div>
+
+            <div class="relative">
+                <!-- Vertical Line -->
+                <div class="absolute left-0 md:left-1/2 transform md:-translate-x-1/2 h-full w-px bg-slate-200 dark:bg-slate-700 ml-4 md:ml-0"></div>
+
+                <div class="space-y-12">
+                    <!-- Job 1 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between w-full group pl-12 md:pl-0 reveal delay-100">
+                        <div class="order-1 md:w-5/12 mb-4 md:mb-0 text-left md:text-right w-full">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Chief Executive Officer</h3>
+                            <p class="text-blue-600 dark:text-blue-400 font-medium">Mahalaxmi Tech Solutions</p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Oct 2025 - Present • 3 mos</p>
+                        </div>
+                        
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-[9px] w-5 h-5 rounded-full border-4 border-white dark:border-slate-900 bg-blue-600 z-10 shadow-md ml-1.5 md:ml-0 top-1 md:top-auto group-hover:scale-125 transition-transform"></div>
+                        
+                        <div class="order-2 md:w-5/12 bg-white dark:bg-slate-800 p-6 rounded-[5px] shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-lg dark:hover:shadow-black/30 transition-all hover:-translate-y-1 w-full">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                Leading strategic vision and full-stack development. Managing client relationships and delivering high-quality web and mobile solutions. Driving innovation in UI/UX design.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Job 2 -->
+                    <div class="relative flex flex-col md:flex-row items-center justify-between w-full group pl-12 md:pl-0 reveal delay-200">
+                        <div class="order-2 md:order-1 md:w-5/12 bg-white dark:bg-slate-800 p-6 rounded-[5px] shadow-sm border border-slate-200 dark:border-slate-700 hover:shadow-lg dark:hover:shadow-black/30 transition-all hover:-translate-y-1 mb-4 md:mb-0 w-full">
+                            <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                                Built and maintained robust web applications. Collaborated with teams on scalable backend architectures and optimized frontend performance using modern UI/UX practices.
+                            </p>
+                        </div>
+                        
+                        <div class="absolute left-0 md:left-1/2 md:-translate-x-[9px] w-5 h-5 rounded-full border-4 border-white dark:border-slate-900 bg-slate-400 dark:bg-slate-600 z-10 ml-1.5 md:ml-0 top-1 md:top-auto group-hover:scale-125 transition-transform"></div>
+                        
+                        <div class="order-1 md:order-2 md:w-5/12 text-left w-full">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Web App Developer</h3>
+                            <p class="text-blue-600 dark:text-blue-400 font-medium">Javi Systems India Pvt. Ltd.</p>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Dec 2024 - July 2025 • 8 mos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 md:py-24 border-t border-slate-100 dark:border-slate-800 relative bg-white dark:bg-slate-950 z-10">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6 reveal">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Technical Expertise</h2>
+                    <p class="text-slate-500 dark:text-slate-400">
+                        A comprehensive toolkit for building modern digital products.
+                    </p>
+                </div>
+                <button class="text-blue-600 dark:text-blue-400 font-medium flex items-center gap-2 hover:text-blue-700 dark:hover:text-blue-300 transition-colors text-sm">
+                    <i data-lucide="download" class="w-4 h-4"></i> Download Resume
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Skill Group 1 -->
+                <div class="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[5px] hover:border-blue-300 dark:hover:border-blue-700 transition-all hover:-translate-y-2 group reveal delay-100">
+                    <div class="w-12 h-12 bg-white dark:bg-slate-800 text-blue-600 dark:text-blue-400 rounded-[5px] flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i data-lucide="layout" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frontend Development</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">JavaScript (ES6+)</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">React.js</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">Tailwind CSS</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">HTML5/CSS3</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">Responsive Design</span>
+                    </div>
+                </div>
+
+                <!-- Skill Group 2 -->
+                <div class="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[5px] hover:border-blue-300 dark:hover:border-blue-700 transition-all hover:-translate-y-2 group reveal delay-200">
+                    <div class="w-12 h-12 bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 rounded-[5px] flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Mobile Development</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">Flutter</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">Dart</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">Cross-Platform</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">Mobile UI/UX</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">App Store Deployment</span>
+                    </div>
+                </div>
+
+                <!-- Skill Group 3 -->
+                <div class="p-8 bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-[5px] hover:border-blue-300 dark:hover:border-blue-700 transition-all hover:-translate-y-2 group reveal delay-300">
+                    <div class="w-12 h-12 bg-white dark:bg-slate-800 text-teal-600 dark:text-teal-400 rounded-[5px] flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+                        <i data-lucide="database" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Backend & Core</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">PHP</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">MySQL</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">API Integration</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">System Architecture</span>
+                        <span class="px-3 py-1 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-medium border border-slate-200 dark:border-slate-700 rounded-[5px]">Version Control</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-20 md:py-24 bg-slate-50 dark:bg-slate-900/50 relative z-10">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-12 text-center reveal">Academic Background</h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- University -->
+                <div class="md:col-span-2 bg-white dark:bg-slate-800 p-8 rounded-[5px] border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col md:flex-row gap-6 items-start hover:border-blue-500/30 transition-all hover:-translate-y-1 reveal delay-100">
+                    <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-[5px] text-blue-600 dark:text-blue-400 shrink-0">
+                        <i data-lucide="graduation-cap" class="w-8 h-8"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white">Bachelor of Science in Computer Science</h3>
+                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold rounded-[5px] flex items-center gap-1 w-fit">
+                                <i data-lucide="calendar" class="w-3 h-3"></i> 2021 - 2024
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 font-medium mb-4">
+                            <i data-lucide="building" class="w-4 h-4"></i> Shivaji University, Kolhapur
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Specialized in computer systems, algorithms, and software engineering principles. Graduated with a focus on practical application development.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- HSC -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-[5px] border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-4 hover:-translate-y-1 transition-transform reveal delay-200">
+                    <div class="flex justify-between items-start">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-[5px] text-slate-500 dark:text-slate-400">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">2020 - 2021</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">High School Diploma (HSC)</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Maharashtra State Board, Pune</p>
+                    </div>
+                </div>
+
+                <!-- SSC -->
+                <div class="bg-white dark:bg-slate-800 p-6 rounded-[5px] border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-4 hover:-translate-y-1 transition-transform reveal delay-300">
+                    <div class="flex justify-between items-start">
+                        <div class="p-3 bg-slate-50 dark:bg-slate-700/50 rounded-[5px] text-slate-500 dark:text-slate-400">
+                            <i data-lucide="briefcase" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs text-slate-400 dark:text-slate-500 font-mono">2018 - 2019</span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Secondary School Certificate</h3>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm">Maharashtra State Board, Pune</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact -->
+    <section id="contact" class="py-20 md:py-24 bg-slate-900 dark:bg-black text-white relative overflow-hidden z-10">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-900 to-slate-800 dark:from-black dark:to-slate-900 z-0"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Let's Build Something Great</h2>
+            <p class="text-slate-400 mb-12 max-w-2xl mx-auto text-lg">
+                I am currently available for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!
+            </p>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <a href="tel:7387927745" class="group p-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-[5px] hover:bg-white/10 transition-all hover:-translate-y-1 reveal delay-100">
+                    <div class="w-12 h-12 bg-blue-500/20 text-blue-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500 group-hover:text-white transition-colors">
+                        <i data-lucide="phone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Call Me</h3>
+                    <p class="text-slate-400 text-sm">7387927745</p>
+                </a>
+
+                <a href="mailto:waghmarevaibhav425@gmail.com" class="group p-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-[5px] hover:bg-white/10 transition-all hover:-translate-y-1 reveal delay-200">
+                    <div class="w-12 h-12 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500 group-hover:text-white transition-colors">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Email Me</h3>
+                    <p class="text-slate-400 text-sm">Get in touch via email</p>
+                </a>
+
+                <a href="https://www.linkedin.com/in/vaibhav-waghmare-b4551b38a" target="_blank" rel="noreferrer" class="group p-8 bg-white/5 backdrop-blur-sm border border-white/10 rounded-[5px] hover:bg-white/10 transition-all hover:-translate-y-1 reveal delay-300">
+                    <div class="w-12 h-12 bg-blue-700/20 text-blue-300 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">LinkedIn</h3>
+                    <p class="text-slate-400 text-sm">Connect professionally</p>
+                </a>
+            </div>
+
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+                <p>© 2025 Vaibhav Waghmare. All rights reserved.</p>
+                <div class="flex items-center gap-2 mt-4 md:mt-0">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Mumbai, Maharashtra, India
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript for Functionality -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Dark Mode Logic
+        const toggleButton = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved preference or system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.classList.add('dark');
+        } else {
+            htmlElement.classList.remove('dark');
+        }
+
+        toggleButton.addEventListener('click', () => {
+            if (htmlElement.classList.contains('dark')) {
+                htmlElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                htmlElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            
+            // Toggle icon
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.setAttribute('data-lucide', 'menu');
+            } else {
+                icon.setAttribute('data-lucide', 'x');
+            }
+            lucide.createIcons();
+        });
+
+        // Close mobile menu when link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                mobileMenuBtn.querySelector('i').setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // --- Animations Logic ---
+
+        // 1. Reveal on Scroll (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Optional: Stop observing once revealed if you want it to happen only once
+                    // observer.unobserve(entry.target); 
+                }
+            });
+        }, {
+            root: null,
+            threshold: 0.15, // Trigger when 15% visible
+            rootMargin: "0px 0px -50px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+
+        // 2. Parallax Scrolling Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+
+            // Parallax Background Elements
+            const parallaxBgs = document.querySelectorAll('.parallax-bg');
+            parallaxBgs.forEach(el => {
+                const speed = el.getAttribute('data-speed');
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+
+            // Parallax Hero Content vs Image
+            const parallaxContent = document.querySelector('.parallax-content');
+            const parallaxImg = document.querySelector('.parallax-img');
+            
+            if (parallaxContent && parallaxImg && window.innerWidth > 768) { // Only on desktop
+                parallaxContent.style.transform = `translateY(${scrolled * 0.1}px)`;
+                parallaxImg.style.transform = `translateY(${scrolled * -0.05}px)`;
+            }
+        });
+
+
+        // Scroll Logic (Navbar styling and Active Section)
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            // Navbar background
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/95', 'dark:bg-slate-950/95', 'backdrop-blur-sm', 'shadow-sm', 'border-slate-200', 'dark:border-slate-800', 'py-4');
+                navbar.classList.remove('bg-transparent', 'border-transparent', 'py-6');
+            } else {
+                navbar.classList.remove('bg-white/95', 'dark:bg-slate-950/95', 'backdrop-blur-sm', 'shadow-sm', 'border-slate-200', 'dark:border-slate-800', 'py-4');
+                navbar.classList.add('bg-transparent', 'border-transparent', 'py-6');
+            }
+
+            // Active Section Highlighting
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // Offset of 150px for better trigger point
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-blue-600', 'dark:text-blue-400');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('text-blue-600', 'dark:text-blue-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
